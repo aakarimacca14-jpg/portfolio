@@ -8,7 +8,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Abdul Karim | Finance Director, Riyadh">
 <meta property="og:description" content="ACCA member and Finance Director in Riyadh: strategy, commercial finance and transformation. Cash-flow planning, margins and financial risk.">
-<meta property="og:image" content="assets/abdul-karim.jpg">
+<meta property="og:image" content="https://aakarimacca14-jpg.github.io/portfolio/assets/abdul-karim.jpg">
+<meta property="og:image:alt" content="Abdul Karim">
+<meta property="og:url" content="https://aakarimacca14-jpg.github.io/portfolio/">
+<link rel="canonical" href="https://aakarimacca14-jpg.github.io/portfolio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234F46E5'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,6 +193,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .when,.what{padding-left:30px}
   .when{padding-top:0}
   .contact{padding:28px 22px;border-radius:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
 }
 @media print{
   .top,.menu,.actions,.skip{display:none}
@@ -426,7 +434,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   // Featured groups: all open on wider screens; on phones only the first starts open
   const groups = [...document.querySelectorAll('.group')];
   const mq = window.matchMedia('(max-width:720px)');
-  function setGroups() { groups.forEach((g, i) => { g.open = mq.matches ? i === 0 : true; }); }
+  // On wider screens the groups are always open, so their headings are taken out of the Tab order
+  function setGroups() { groups.forEach((g, i) => { g.open = mq.matches ? i === 0 : true; const s = g.querySelector('summary'); if (mq.matches) s.removeAttribute('tabindex'); else s.setAttribute('tabindex', '-1'); }); }
   setGroups(); mq.addEventListener('change', setGroups);
   groups.forEach(g => g.querySelector('summary').addEventListener('click', e => { if (!mq.matches) e.preventDefault(); }));
   window.addEventListener('beforeprint', () => groups.forEach(g => g.open = true));
