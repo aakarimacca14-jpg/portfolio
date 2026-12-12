@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (Google Analytics 4: abdulkarimacca.com, G-E7K0VZBEYS) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WKXKR66D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <title>Abdul Karim | Finance Director, Riyadh, Saudi Arabia</title>
 <meta name="description" content="Abdul Karim, ACCA member and Finance Director in Riyadh, Saudi Arabia. Open to CFO, Finance Director and Head of Finance roles. Strategic finance and AI.">
 <meta name="author" content="Abdul Karim">
@@ -607,6 +614,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   setGroups(); mq.addEventListener('change', setGroups);
   groups.forEach(g => g.querySelector('summary').addEventListener('click', e => { if (!mq.matches) e.preventDefault(); }));
   window.addEventListener('beforeprint', () => groups.forEach(g => g.open = true));
+
+  // Analytics: count clicks on the Email buttons (GA4 already counts CV downloads and outbound links)
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a => a.addEventListener('click', () => {
+    if (typeof gtag === 'function') gtag('event', 'email_click');
+  }));
 </script>
 </body>
 </html>
