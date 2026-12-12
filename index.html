@@ -3,13 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Google tag (Google Analytics 4: abdulkarimacca.com, G-E7K0VZBEYS) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WKXKR66D"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <title>Abdul Karim | Finance Director, Riyadh, Saudi Arabia</title>
 <meta name="description" content="Abdul Karim, ACCA member and Finance Director in Riyadh, Saudi Arabia. Open to CFO, Finance Director and Head of Finance roles. Strategic finance and AI.">
 <meta name="author" content="Abdul Karim">
@@ -292,7 +285,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+/* consent banner and privacy notice */
+.consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:780px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(31,35,40,.16);padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.consent[hidden]{display:none}
+.consent p{margin:0;flex:1 1 320px;font-size:14px;line-height:1.5;color:var(--ink)}
+.consent p button{color:var(--tint-ink)}
+.cbtns{display:flex;gap:8px;flex:0 0 auto}
+.cbtn{min-height:44px;min-width:128px;padding:0 16px;border-radius:10px;border:1.5px solid var(--indigo);background:var(--surface);color:var(--tint-ink);font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.cbtn:hover{background:var(--tint)}
+.linklike{background:none;border:0;padding:8px 0;margin:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+dialog.privacy{width:min(600px,calc(100% - 24px));max-height:calc(100vh - 32px);overflow:auto;border:1px solid var(--line);border-radius:16px;padding:24px;color:var(--ink);background:var(--surface);box-shadow:0 20px 60px rgba(31,35,40,.3)}
+dialog.privacy::backdrop{background:rgba(31,35,40,.5)}
+dialog.privacy h2{font-size:22px;margin:0 0 12px}
+dialog.privacy h3{font-size:15px;margin:16px 0 4px}
+dialog.privacy p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.6}
+dialog.privacy .status{margin-top:16px;padding:10px 12px;background:var(--tint);border-radius:10px;font-size:14px;font-weight:600;color:var(--tint-ink)}
+dialog.privacy .cbtns{margin-top:12px;flex-wrap:wrap}
+dialog.privacy .close{float:right;margin:-6px -6px 0 12px;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--muted);min-width:44px;min-height:44px}
+@media (max-width:720px){ .cbtns{width:100%} .cbtn{flex:1;min-width:0} }
 @media print{
+  .consent,dialog.privacy{display:none!important}
   .top,.menu,.actions,.skip{display:none}
   body{background:#fff}
 }
@@ -300,6 +312,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<div class="consent" id="consent-banner" role="region" aria-label="Analytics choice" hidden>
+  <p>I use Google Analytics to count visits and see which parts of this page are useful. It runs only if you accept. <button type="button" class="linklike" data-open-privacy>Privacy notice</button></p>
+  <div class="cbtns">
+    <button type="button" class="cbtn" data-consent="granted">Accept analytics</button>
+    <button type="button" class="cbtn" data-consent="denied">Decline</button>
+  </div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
@@ -384,7 +404,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </div>
 
-  <section id="projects">
+  <section id="projects" data-track="projects">
     <div class="wrap">
       <div class="eyebrow">Selected finance projects</div>
       <h2>Strategy put into practice</h2>
@@ -409,7 +429,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
               <li>Worked with the Commercial Director to assess expected margins and improve profitability.</li>
             </ul>
           </details>
-          <details class="group" open>
+          <details class="group" data-track="policy_controls" open>
             <summary><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span>Policy and controls<svg class="i chev"><use href="#i-chev"/></svg></summary>
             <ul>
               <li>Developed the finance policy, reviewed it with senior leadership and implemented it through day-to-day controls.</li>
@@ -471,7 +491,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section id="achievements" aria-labelledby="achievements-title">
+  <section id="achievements" data-track="achievements" aria-labelledby="achievements-title">
     <div class="wrap">
       <div class="eyebrow">Career achievements</div>
       <h2 id="achievements-title">Scope, recognition and delivery</h2>
@@ -495,7 +515,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section id="expertise">
+  <section id="expertise" data-track="expertise">
     <div class="wrap">
       <div class="eyebrow">Finance expertise</div>
       <h2>Where I add value</h2>
@@ -503,7 +523,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="card key"><h3>Cash-flow strategy</h3><p>Cash planning and forecasting, funding requests and cash control.</p></div>
         <div class="card key"><h3>Budget control</h3><p>Budgeting and forecasting across nonprofit, industrial, healthcare and trading organizations, including grant-funded projects.</p></div>
         <div class="card key"><h3>Commercial decision support</h3><p>Project costing and pricing review, margin assessment, commercial forecasting and product profitability.</p></div>
-        <div class="card"><h3>Governance and controls</h3><p>Finance policy, internal controls and audit readiness.</p></div>
+        <div class="card" data-track="financial_governance"><h3>Governance and controls</h3><p>Finance policy, internal controls and audit readiness.</p></div>
         <div class="card"><h3>IFRS and executive reporting</h3><p>Consolidation, close, and management, CFO and board reporting.</p></div>
         <div class="card"><h3>Finance setup and ERP</h3><p>A newly formed entity and a pre-opening hospital; Zoho Finance, SAP S/4HANA, Oracle and HIS.</p></div>
       </div>
@@ -511,7 +531,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section id="automation" aria-labelledby="automation-title">
+  <section id="automation" data-track="ai_automation" aria-labelledby="automation-title">
     <div class="wrap">
       <div class="eyebrow">Technology in finance</div>
       <h2 id="automation-title">Finance Innovation &amp; AI Automation</h2>
@@ -549,7 +569,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section id="career">
+  <section id="career" data-track="career_experience">
     <div class="wrap">
       <div class="eyebrow">Career</div>
       <h2>Career timeline</h2>
@@ -594,7 +614,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Abdul Karim</span><span>Riyadh, Saudi Arabia</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Abdul Karim · <button type="button" class="linklike" data-open-privacy>Privacy &amp; cookie settings</button></span><span>Riyadh, Saudi Arabia</span></div></footer>
+
+<dialog class="privacy" id="privacy-dialog" aria-labelledby="privacy-title">
+  <button type="button" class="close" id="privacy-close" aria-label="Close privacy notice">&times;</button>
+  <h2 id="privacy-title">Privacy and analytics</h2>
+  <p>This is a personal portfolio website. It has no accounts, forms or advertising.</p>
+  <h3>What analytics does, only if you accept</h3>
+  <p>I use Google Analytics 4 to count visits and see which sections are used. It records the pages viewed, your approximate location (country and city, worked out from your network address, which Google does not store), your device and browser type, how you arrived (for example LinkedIn or Google), how long you stay, and clicks on the CV, WhatsApp, LinkedIn and Email buttons. It sets two cookies (_ga and _ga_ followed by an ID) that last up to two years.</p>
+  <h3>What is not collected</h3>
+  <p>No names, email addresses, phone numbers or other personal details are sent to analytics. Advertising features, Google signals and ad personalization are switched off, and Google&rsquo;s optional data-sharing settings are off.</p>
+  <h3>How long data is kept</h3>
+  <p>Analytics data is kept for up to 14 months.</p>
+  <h3>Your choice</h3>
+  <p>If you decline, analytics is not loaded and no analytics cookies are set. You can change your choice here at any time. For questions, use the Email button on this page.</p>
+  <div class="status" id="consent-status" aria-live="polite"></div>
+  <div class="cbtns">
+    <button type="button" class="cbtn" data-consent="granted">Accept analytics</button>
+    <button type="button" class="cbtn" data-consent="denied">Decline</button>
+  </div>
+</dialog>
 
 <script>
   // Mobile menu
@@ -615,10 +654,131 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   groups.forEach(g => g.querySelector('summary').addEventListener('click', e => { if (!mq.matches) e.preventDefault(); }));
   window.addEventListener('beforeprint', () => groups.forEach(g => g.open = true));
 
-  // Analytics: count clicks on the Email buttons (GA4 already counts CV downloads and outbound links)
-  document.querySelectorAll('a[href^="mailto:"]').forEach(a => a.addEventListener('click', () => {
-    if (typeof gtag === 'function') gtag('event', 'email_click');
-  }));
+
+  // ---- Analytics (Google Analytics 4): loads only after the visitor accepts ----
+  (function () {
+    var GA_ID = 'G-E7K0VZBEYS', KEY = 'ak_analytics_consent', MAX_AGE = 365 * 24 * 3600 * 1000;
+    var banner = document.getElementById('consent-banner');
+    var dlg = document.getElementById('privacy-dialog');
+    var statusEl = document.getElementById('consent-status');
+    var loaded = false, seen = {}, timers = {};
+
+    // Private marker for my own visits: open the site once with ?internal=1 (use ?internal=0 to remove it)
+    var internal = false;
+    try {
+      var qs = new URLSearchParams(location.search);
+      if (qs.has('internal')) {
+        if (qs.get('internal') === '1') localStorage.setItem('ak_internal', '1'); else localStorage.removeItem('ak_internal');
+        qs.delete('internal');
+        var rest = qs.toString();
+        history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+      }
+      internal = localStorage.getItem('ak_internal') === '1';
+    } catch (e) {}
+
+    function getConsent() {
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY));
+        if (v && (v.s === 'granted' || v.s === 'denied') && (Date.now() - v.t) < MAX_AGE) return v.s;
+      } catch (e) {}
+      return null;
+    }
+    function setConsent(s) { try { localStorage.setItem(KEY, JSON.stringify({ s: s, t: Date.now() })); } catch (e) {} }
+
+    function disabled() { return window['ga-disable-' + GA_ID] === true; }
+
+    function loadGA() {
+      window['ga-disable-' + GA_ID] = false;
+      if (loaded) return;
+      loaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date());
+      var cfg = { allow_google_signals: false, allow_ad_personalization_signals: false };
+      if (internal) cfg.traffic_type = 'internal';
+      gtag('config', GA_ID, cfg);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+      watchSections();
+    }
+
+    function stopGA() {
+      window['ga-disable-' + GA_ID] = true;
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name === '_ga' || name.indexOf('_ga_') === 0) {
+          var host = location.hostname.replace(/^www\./, '');
+          ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+            document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+          });
+        }
+      });
+    }
+
+    // Events carry only a name and a page position. No links, numbers, emails or other personal details.
+    function track(name, params) {
+      if (!loaded || disabled()) return;
+      params = params || {};
+      params.transport_type = 'beacon';
+      gtag('event', name, params);
+    }
+
+    function place(el) {
+      if (el.closest('header')) return 'nav';
+      if (el.closest('#contact')) return 'contact';
+      if (el.closest('.hero')) return 'hero';
+      return 'page';
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href') || '', loc = place(a);
+      if (a.hasAttribute('download') || /\.pdf($|\?)/i.test(h)) track('cv_download', { link_location: loc });
+      else if (/^https:\/\/wa\.me\//i.test(h)) track('whatsapp_click', { link_location: loc });
+      else if (/^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(h)) track('linkedin_click', { link_location: loc });
+      else if (/^mailto:/i.test(h)) track('email_click', { link_location: loc });
+    });
+
+    // A section counts as engaged when about 15% of it stays on screen for 3 seconds
+    function watchSections() {
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var n = en.target.getAttribute('data-track');
+          if (en.isIntersecting) {
+            if (!seen[n] && !timers[n]) timers[n] = setTimeout(function () { seen[n] = true; track('section_engaged', { section_name: n }); }, 3000);
+          } else if (timers[n]) { clearTimeout(timers[n]); timers[n] = null; }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('[data-track]').forEach(function (el) { io.observe(el); });
+    }
+
+    function paint() {
+      var c = getConsent();
+      statusEl.textContent = c === 'granted' ? 'Your choice: analytics is on.' : c === 'denied' ? 'Your choice: analytics is off.' : 'No choice made yet: analytics is off.';
+    }
+    function choose(s) {
+      setConsent(s);
+      banner.hidden = true;
+      if (s === 'granted') loadGA(); else stopGA();
+      paint();
+    }
+    document.querySelectorAll('[data-consent]').forEach(function (b) {
+      b.addEventListener('click', function () { choose(b.getAttribute('data-consent')); });
+    });
+    document.querySelectorAll('[data-open-privacy]').forEach(function (b) {
+      b.addEventListener('click', function () { paint(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
+    });
+    document.getElementById('privacy-close').addEventListener('click', function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.close) dlg.close(); });
+
+    var saved = getConsent();
+    if (saved === 'granted') loadGA(); else if (saved === null) banner.hidden = false;
+    paint();
+  })();
 </script>
 </body>
 </html>
